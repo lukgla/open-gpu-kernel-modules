@@ -40,6 +40,10 @@
 #include "uvm_kvmalloc.h"
 #include "uvm_test_file.h"
 
+#ifdef UDSM_EXTENSION
+#include <udsm_ioctl.h>
+#endif
+
 #define NVIDIA_UVM_DEVICE_NAME          "nvidia-uvm"
 
 static dev_t g_uvm_base_dev;
@@ -1045,6 +1049,11 @@ static long uvm_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
         UVM_ROUTE_CMD_STACK_INIT_CHECK(UVM_ALLOC_DEVICE_P2P,               uvm_api_alloc_device_p2p);
         UVM_ROUTE_CMD_STACK_INIT_CHECK(UVM_CLEAR_ALL_ACCESS_COUNTERS,      uvm_api_clear_all_access_counters);
     }
+
+    #ifdef UDSM_EXTENSION
+        // this must be macro so return will still work
+        UDSM_IOCTL(filp, cmd, arg);
+    #endif
 
     // Try the test ioctls if none of the above matched
     return uvm_test_ioctl(filp, cmd, arg);
