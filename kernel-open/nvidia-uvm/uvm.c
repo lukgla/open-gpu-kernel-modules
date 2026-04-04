@@ -41,7 +41,7 @@
 #include "uvm_test_file.h"
 
 #ifdef UDSM_EXTENSION
-#include <udsm_ioctl.h>
+#include <udsm_ioctl_extension.h>
 #endif
 
 #define NVIDIA_UVM_DEVICE_NAME          "nvidia-uvm"
