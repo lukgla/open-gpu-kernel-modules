@@ -21,6 +21,7 @@
 
 *******************************************************************************/
 
+#include "linux/moduleparam.h"
 #include "uvm_api.h"
 #include "uvm_global.h"
 #include "uvm_gpu_replayable_faults.h"
@@ -1051,8 +1052,12 @@ static long uvm_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
     }
 
     #ifdef UDSM_EXTENSION
+        UVM_INFO_PRINT("udsm_ioctl entry");
+
         // this must be macro so return will still work
         UDSM_IOCTL(filp, cmd, arg);
+        UVM_INFO_PRINT("udsm_ioctl post entry");
+
     #endif
 
     // Try the test ioctls if none of the above matched
@@ -1238,4 +1243,5 @@ module_exit(uvm_exit_entry);
 
 MODULE_LICENSE("Dual MIT/GPL");
 MODULE_INFO(supported, "external");
+MODULE_INFO(udsm, "3");
 MODULE_VERSION(NV_VERSION_STRING);

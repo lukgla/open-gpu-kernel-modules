@@ -24,6 +24,7 @@
 #ifndef __UVM_VA_SPACE_H__
 #define __UVM_VA_SPACE_H__
 
+#include "udsm_ioctl_forward_decl.h"
 #include "uvm_processors.h"
 #include "uvm_global.h"
 #include "uvm_gpu.h"
@@ -423,6 +424,11 @@ struct uvm_va_space_struct
 
     // Queue item for deferred f_ops->release() handling
     nv_kthread_q_item_t deferred_release_q_item;
+
+    #ifdef UDSM_EXTENSION
+    udsm_vm_space_t* udsm;
+    #endif
+
 };
 
 NV_STATUS uvm_va_space_create(struct address_space *mapping, uvm_va_space_t **va_space_ptr, NvU64 flags);
