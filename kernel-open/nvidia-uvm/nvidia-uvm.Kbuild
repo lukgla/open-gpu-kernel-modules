@@ -26,6 +26,9 @@ ifeq ($(UVM_BUILD_TYPE),debug)
   NVIDIA_UVM_CFLAGS += -DDEBUG -g
 endif
 
+# fix navigation in project
+NVIDIA_UVM_CFLAGS += -fmacro-prefix-map=../../=kernel/
+
 ifeq ($(UVM_BUILD_TYPE),develop)
   # -DDEBUG is required, in order to allow pr_devel() print statements to
   # work:
