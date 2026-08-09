@@ -39,6 +39,7 @@
 #include "uvm_mem.h"
 #include "uvm_kvmalloc.h"
 #include "uvm_test_file.h"
+#include "kudsm.h"
 
 #define NVIDIA_UVM_DEVICE_NAME          "nvidia-uvm"
 
@@ -1041,6 +1042,8 @@ static long uvm_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
         UVM_ROUTE_CMD_STACK_INIT_CHECK(UVM_CLEAR_ALL_ACCESS_COUNTERS,      uvm_api_clear_all_access_counters);
         UVM_ROUTE_CMD_STACK_INIT_CHECK(UVM_QUERY_RESIDENCY,                uvm_api_query_residency);
     }
+    
+    KUDSM_IOCTL_EXTENSION(filp,cmd,arg);
 
     // Try the test ioctls if none of the above matched
     return uvm_test_ioctl(filp, cmd, arg);
@@ -1225,5 +1228,5 @@ module_exit(uvm_exit_entry);
 
 MODULE_LICENSE("Dual MIT/GPL");
 MODULE_INFO(supported, "external");
-MODULE_VERSION(NV_VERSION_STRING);
+MODULE_VERSION(NV_VERSION_STRING "-udsm"); // mark custom version of driver
 MODULE_DESCRIPTION("NVIDIA Unified Virtual Memory kernel module");

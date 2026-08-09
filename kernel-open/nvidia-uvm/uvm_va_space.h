@@ -24,6 +24,7 @@
 #ifndef __UVM_VA_SPACE_H__
 #define __UVM_VA_SPACE_H__
 
+#include "kudsm.h"
 #include "uvm_extern_decl.h"
 #include "uvm_processors.h"
 #include "uvm_global.h"
@@ -428,6 +429,8 @@ struct uvm_va_space_struct
 
         uvm_parent_processor_mask_t non_replayable_delay_set;
     } test;
+
+    udsm_extension_t udsm;
 
     // Queue item for deferred f_ops->release() handling
     nv_kthread_q_item_t deferred_release_q_item;

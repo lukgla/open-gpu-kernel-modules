@@ -1,6 +1,8 @@
 NVIDIA_UVM_SOURCES ?=
 NVIDIA_UVM_SOURCES_CXX ?=
 
+NVIDIA_UVM_SOURCES += nvidia-uvm/kudsm.c
+
 NVIDIA_UVM_SOURCES += nvidia-uvm/uvm_rubin.c
 NVIDIA_UVM_SOURCES += nvidia-uvm/uvm_rubin_fault_buffer.c
 NVIDIA_UVM_SOURCES += nvidia-uvm/uvm_rubin_mmu.c

@@ -21,6 +21,7 @@
 
 *******************************************************************************/
 
+#include "kudsm.h"
 #include "uvm_extern_decl.h"
 #include "uvm_linux.h"
 #include "uvm_common.h"
@@ -1844,7 +1845,6 @@ static NV_STATUS block_populate_pages_cpu(uvm_va_block_t *block,
 
     if (va_space->test.allow_allocation_from_movable)
         alloc_flags |= UVM_CPU_CHUNK_ALLOC_FLAGS_ALLOW_MOVABLE;
-
     // Check whether all requested pages have already been allocated.
     uvm_page_mask_init_from_region(&block_context->scratch_page_mask, populate_region, populate_page_mask);
     if (!uvm_page_mask_andnot(&block_context->scratch_page_mask,
@@ -11994,6 +11994,8 @@ NV_STATUS uvm_va_block_service_locked(uvm_gpu_t *gpu,
     uvm_va_block_get_prefetch_hint(va_block,
                                    uvm_va_policy_get_region(va_block, service_context->region),
                                    service_context);
+
+    kudsm_va_block_service_locked_extension(UVM_ID_IS_CPU(processor_id),va_block,service_context);
 
     for_each_id_in_mask(new_residency, &service_context->resident_processors) {
         if (uvm_va_block_is_hmm(va_block)) {

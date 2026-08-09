@@ -527,6 +527,9 @@ struct uvm_va_block_struct
         // Storage node for range tree of va_blocks.
         uvm_range_tree_node_t node;
     } hmm;
+
+    uvm_page_mask_t udsm_resident;
+    uvm_page_mask_t udsm_requested;
 };
 
 // We define additional per-VA Block fields for testing. When
