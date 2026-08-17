@@ -45,6 +45,10 @@
 #include <linux/wait.h>
 #include <linux/nodemask.h>
 
+#include "kudsm.h"
+#include "kudsm_va_block.h"
+
+
 // VA blocks are the leaf nodes in the uvm_va_space tree for managed allocations
 // (VA ranges of type uvm_va_range_managed_t):
 //
@@ -528,8 +532,16 @@ struct uvm_va_block_struct
         uvm_range_tree_node_t node;
     } hmm;
 
+    // if pages are resident on this node(any processor)
     uvm_page_mask_t udsm_resident;
+
+    // if request for page were send
     uvm_page_mask_t udsm_requested;
+    uvm_page_mask_t udsm_requested_write;
+
+    uvm_page_mask_t udsm_locket_in_swap;
+
+    enum UDSM_PAGE_MODE udsm_block_mode;
 };
 
 // We define additional per-VA Block fields for testing. When
@@ -1668,6 +1680,11 @@ static uvm_va_block_region_t uvm_va_block_region_from_start_size(uvm_va_block_t 
 static uvm_va_block_region_t uvm_va_block_region_from_block(uvm_va_block_t *va_block)
 {
     return uvm_va_block_region(0, uvm_va_block_num_cpu_pages(va_block));
+}
+
+
+uvm_va_block_region_t kudsm_va_block_region_from_block(uvm_va_block_t *va_block){
+    return uvm_va_block_region_from_block(va_block);
 }
 
 // Create a block region from a va block and page mask. If va_block is NULL, the

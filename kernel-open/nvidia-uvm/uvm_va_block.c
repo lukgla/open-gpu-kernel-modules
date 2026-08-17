@@ -21,6 +21,7 @@
 
 *******************************************************************************/
 
+#include "kudsm_va_block.h"
 #include "kudsm.h"
 #include "uvm_extern_decl.h"
 #include "uvm_linux.h"
@@ -178,7 +179,7 @@ void uvm_va_block_retry_init(uvm_va_block_retry_t *retry)
     INIT_LIST_HEAD(&retry->free_chunks);
 }
 
-static uvm_va_block_cpu_node_state_t *block_node_state_get(uvm_va_block_t *block, int nid)
+uvm_va_block_cpu_node_state_t *block_node_state_get(uvm_va_block_t *block, int nid)
 {
     size_t index = node_to_index(nid);
     UVM_ASSERT(block->cpu.node_state[index]);
@@ -11995,7 +11996,9 @@ NV_STATUS uvm_va_block_service_locked(uvm_gpu_t *gpu,
                                    uvm_va_policy_get_region(va_block, service_context->region),
                                    service_context);
 
-    kudsm_va_block_service_locked_extension(UVM_ID_IS_CPU(processor_id),va_block,service_context);
+    if(NV_WARN_MORE_PROCESSING_REQUIRED == kudsm_va_block_service_locked_extension(UVM_ID_IS_CPU(processor_id),va_block,service_context)){
+        return NV_WARN_MORE_PROCESSING_REQUIRED;
+    }
 
     for_each_id_in_mask(new_residency, &service_context->resident_processors) {
         if (uvm_va_block_is_hmm(va_block)) {
@@ -13543,3 +13546,5 @@ out:
 
     return status;
 }
+
+
