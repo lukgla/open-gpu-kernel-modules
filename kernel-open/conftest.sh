@@ -2819,6 +2819,18 @@ compile_test() {
             compile_check_conftest "$CODE" "NV_MM_HAS_MMAP_LOCK" "" "types"
         ;;
 
+        mm_has_special_range_zap)
+            # Determine if the zap_pte_range or name was changed to zap_special_vma_range.
+            CODE="
+            #include <linux/mm.h>
+
+            int conftest_mm_has_special_range_zap(void) {
+                return zap_special_vma_range(struct vm_area_struct *vma, unsigned long address, unsigned long size);
+            }"
+
+            compile_check_conftest "$CODE" "NV_MM_HAS_SPECIAL_RANGE_ZAP" "" "functions"
+        ;;
+
         drm_vma_offset_node_has_readonly)
             #
             # Determine if the 'drm_vma_offset_node' structure has a 'readonly'

@@ -201,9 +201,9 @@ static int kudsm_vm_insert_block_pages_to_swap_locked(uvm_va_block_t* va_block,u
     nv_mmap_read_unlock(mm);
     nv_mmap_write_lock(mm);
 
-    if(!vma_flags_test(&swap->flags, VM_MIXEDMAP)){
+    if(!(swap->vm_flags & VM_MIXEDMAP)){
         UVM_INFO_PRINT("KUDSM: SWAP VMA VM_MIXEDMAP missing, setting...");
-        vma_flags_set(&swap->flags, VM_MIXEDMAP);
+        nv_vm_flags_set(swap, VM_MIXEDMAP);
     }
 
 

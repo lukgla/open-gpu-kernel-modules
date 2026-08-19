@@ -163,7 +163,11 @@ static inline void nv_mmap_write_lock(struct mm_struct *mm)
 }
 
 static inline void nv_zap_vma_range(struct vm_area_struct *vma, unsigned long address, unsigned long size){
+#if defined (NV_MM_HAS_SPECIAL_RANGE_ZAP)
     zap_special_vma_range(vma,address,size);
+#else
+    zap_vma_ptes(vma,address,size);
+#endif
 }
 
 static inline void nv_mmap_write_unlock(struct mm_struct *mm)
